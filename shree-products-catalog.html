@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog - SHREE ENTERPRISES</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2 sm:space-x-3 cursor-pointer" onclick="window.location.href='index.html'">
+                    <img src="shree-enterprises-logo.png" alt="Shree Enterprises Logo" class="h-12 w-12 sm:h-16 sm:w-16 object-contain">
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-bold text-blue-900">SHREE ENTERPRISES</h1>
+                        <p class="text-xs text-gray-600 italic hidden sm:block">Product Catalog</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Button -->
+                <a href="index.html" class="hidden md:flex bg-blue-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                    Back to Home
+                </a>
+                
+                <!-- Mobile Button -->
+                <a href="index.html" class="md:hidden bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>Home</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="bg-gradient-to-br from-blue-50 to-emerald-50 py-12 sm:py-16 relative overflow-hidden">
+        <!-- Animated Background Elements (Mobile + Desktop) -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <!-- Floating Circle 1 -->
+            <div class="absolute top-10 left-5 w-16 h-16 bg-blue-400 rounded-full opacity-20 animate-pulse"></div>
+            <!-- Floating Circle 2 -->
+            <div class="absolute top-32 right-10 w-20 h-20 bg-emerald-400 rounded-full opacity-20 animate-bounce"></div>
+            <!-- Floating Circle 3 -->
+            <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-orange-400 rounded-full opacity-20 animate-ping"></div>
+            <!-- Floating Square -->
+            <div class="absolute bottom-10 right-1/4 w-16 h-16 bg-purple-400 rounded-lg opacity-10 animate-spin" style="animation-duration: 8s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <h1 class="text-3xl sm:text-5xl font-black text-gray-900 mb-3 sm:mb-4">Complete Product Catalog</h1>
+                <p class="text-lg sm:text-xl text-gray-600">Browse our extensive range of hospitality supplies</p>
+                
+                <!-- Mobile Stats -->
+                <div class="grid grid-cols-3 gap-3 mt-6 sm:hidden">
+                    <div class="bg-white bg-opacity-80 backdrop-blur-sm rounded-xl p-3 shadow-lg transform hover:scale-105 transition-transform">
+                        <div class="text-2xl font-bold text-blue-600">500+</div>
+                        <div class="text-xs text-gray-600">Products</div>
+                    </div>
+                    <div class="bg-white bg-opacity-80 backdrop-blur-sm rounded-xl p-3 shadow-lg transform hover:scale-105 transition-transform">
+                        <div class="text-2xl font-bold text-emerald-600">8</div>
+                        <div class="text-xs text-gray-600">Categories</div>
+                    </div>
+                    <div class="bg-white bg-opacity-80 backdrop-blur-sm rounded-xl p-3 shadow-lg transform hover:scale-105 transition-transform">
+                        <div class="text-2xl font-bold text-orange-600">50+</div>
+                        <div class="text-xs text-gray-600">Clients</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filters -->
+    <section class="py-8 bg-white border-b sticky top-20 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap gap-3">
+                <button onclick="filterProducts('all')" class="filter-btn px-6 py-2 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700 transition-colors">All Products</button>
+                <button onclick="filterProducts('amenities')" class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 transition-colors">Guest Amenities</button>
+                <button onclick="filterProducts('cleaning')" class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 transition-colors">Cleaning & Hygiene</button>
+                <button onclick="filterProducts('chemicals')" class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 transition-colors">Chemicals</button>
+                <button onclick="filterProducts('fnb')" class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 transition-colors">F&B Pouches</button>
+                <button onclick="filterProducts('office')" class="filter-btn px-6 py-2 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 transition-colors">Office Supplies</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- GUEST AMENITIES -->
+            <div id="amenities-section" class="mb-20">
+                <h2 class="text-4xl font-black text-gray-900 mb-8 flex items-center gap-3">
+                    <i data-lucide="sparkles" class="w-10 h-10 text-blue-600"></i>
+                    Guest Amenities
+                </h2>
+                
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Dental Kit -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <span class="category-badge bg-blue-100 text-blue-700">Popular</span>
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="smile" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Dental Kit</h3>
+                        <p class="text-gray-600 text-sm mb-4">With Promise & Colgate Paste</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Pouch Packing</div>
+                            <div>• Box Packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Shaving Kit -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <span class="category-badge bg-blue-100 text-blue-700">Popular</span>
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="scissors" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Shaving Kit</h3>
+                        <p class="text-gray-600 text-sm mb-4">Dorco/Gillette Razor & Dabur Gel</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Pouch Packing</div>
+                            <div>• Box Packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Handle Comb -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="brush" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Handle Comb</h3>
+                        <p class="text-gray-600 text-sm mb-4">7 inch</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Pouch Packing</div>
+                            <div>• Box Packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Guest Soap -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="circle-dot" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Guest Soap</h3>
+                        <p class="text-gray-600 text-sm mb-4">15gm & 20gm available</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Branded/Plain</div>
+                            <div>• Sticker Branding</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Shampoo -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="droplet" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Shampoo</h3>
+                        <p class="text-gray-600 text-sm mb-4">15ml, 20ml, 30ml</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• PET Bottle</div>
+                            <div>• Tube Form</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Shower Gel -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="spray-can" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Shower Gel</h3>
+                        <p class="text-gray-600 text-sm mb-4">15ml, 20ml, 30ml</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• PET Bottle</div>
+                            <div>• Tube Form</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Body Lotion -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="hand" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Body Lotion</h3>
+                        <p class="text-gray-600 text-sm mb-4">15ml, 20ml, 30ml</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• PET Bottle</div>
+                            <div>• Tube Form</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Disposable Slippers -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="footprints" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Disposable Slippers</h3>
+                        <p class="text-gray-600 text-sm mb-4">Multiple variants</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• 2mm sole</div>
+                            <div>• 5mm sole with terry</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Shower Cap -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="umbrella" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Shower Cap</h3>
+                        <p class="text-gray-600 text-sm mb-4">Disposable</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Standard Quality</div>
+                            <div>• Bulk Packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Sewing Kit -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="scissors" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Sewing Kit</h3>
+                        <p class="text-gray-600 text-sm mb-4">Complete kit</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Needle & Thread</div>
+                            <div>• Buttons included</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Cotton Puff -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="circle" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Cotton Puff</h3>
+                        <p class="text-gray-600 text-sm mb-4">Soft & absorbent</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Hygiene packed</div>
+                            <div>• Bulk available</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Ear Buds -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="amenities">
+                        <div class="bg-blue-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="ear" class="w-20 h-20 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Ear Buds</h3>
+                        <p class="text-gray-600 text-sm mb-4">Cotton swabs</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Hygienic packing</div>
+                            <div>• Standard quality</div>
+                        </div>
+                        <button class="quote-btn w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- F&B POUCHES -->
+            <div id="fnb-section" class="mb-20">
+                <h2 class="text-4xl font-black text-gray-900 mb-8 flex items-center gap-3">
+                    <i data-lucide="coffee" class="w-10 h-10 text-pink-600"></i>
+                    F&B Pouches
+                </h2>
+                
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Sugar Sachet -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="candy" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Sugar Sachet</h3>
+                        <p class="text-gray-600 text-sm mb-4">200 pieces packing</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Individual packets</div>
+                            <div>• Food grade</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Sugar Free -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="leaf" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Sugar Free Sachet</h3>
+                        <p class="text-gray-600 text-sm mb-4">100 pieces packing</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Healthy alternative</div>
+                            <div>• Food grade</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Tea Bags -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <span class="category-badge bg-pink-100 text-pink-700">Tajmahal</span>
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="cup-soda" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Tea Bags</h3>
+                        <p class="text-gray-600 text-sm mb-4">100 pieces packing</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Tajmahal Brand</div>
+                            <div>• Premium quality</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Green Tea -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="coffee" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Green Tea</h3>
+                        <p class="text-gray-600 text-sm mb-4">25 pieces packing</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Healthy option</div>
+                            <div>• Premium quality</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Nescafe Coffee -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <span class="category-badge bg-pink-100 text-pink-700">Nescafe</span>
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="coffee" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Coffee Sachet</h3>
+                        <p class="text-gray-600 text-sm mb-4">2.2gm - 144 pcs</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Nescafe Brand</div>
+                            <div>• Instant coffee</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Milk Sachet -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <span class="category-badge bg-pink-100 text-pink-700">Amul</span>
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="milk" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Milk Sachet</h3>
+                        <p class="text-gray-600 text-sm mb-4">120 pieces packing</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Amul Brand</div>
+                            <div>• Fresh quality</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Ketchup -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="flame" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Tomato Ketchup</h3>
+                        <p class="text-gray-600 text-sm mb-4">8gm - 1200 pcs</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Veera Brand</div>
+                            <div>• Bulk packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Green Chilly Sauce -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="flame-kindling" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Green Chilly Sauce</h3>
+                        <p class="text-gray-600 text-sm mb-4">8gm - 1200 pcs</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Foodrite Brand</div>
+                            <div>• Bulk packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Black Pepper -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <span class="category-badge bg-pink-100 text-pink-700">Catch</span>
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="circle-dot" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Black Pepper</h3>
+                        <p class="text-gray-600 text-sm mb-4">25gm - 100 pcs</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Catch Brand</div>
+                            <div>• Premium spices</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- White Salt -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <span class="category-badge bg-pink-100 text-pink-700">Catch</span>
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="square" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">White Salt</h3>
+                        <p class="text-gray-600 text-sm mb-4">1gm - 50 pcs</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Catch Brand</div>
+                            <div>• Individual sachets</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Pickle Sachet -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="fnb">
+                        <div class="bg-pink-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="container" class="w-20 h-20 text-pink-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Pickle Sachet</h3>
+                        <p class="text-gray-600 text-sm mb-4">1400 pieces packing</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Mixed pickle</div>
+                            <div>• Bulk available</div>
+                        </div>
+                        <button class="quote-btn w-full bg-pink-600 text-white py-2 rounded-lg font-semibold hover:bg-pink-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLEANING & HYGIENE -->
+            <div id="cleaning-section" class="mb-20">
+                <h2 class="text-4xl font-black text-gray-900 mb-8 flex items-center gap-3">
+                    <i data-lucide="spray-can" class="w-10 h-10 text-emerald-600"></i>
+                    Cleaning & Hygiene Essentials
+                </h2>
+                
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Mops -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="wind" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Mops & Mopping</h3>
+                        <p class="text-gray-600 text-sm mb-4">Multiple variants</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Round Mop</div>
+                            <div>• Dry Mop</div>
+                            <div>• Magic Mop</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Brooms -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="tree-deciduous" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Brooms</h3>
+                        <p class="text-gray-600 text-sm mb-4">All types</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Soft Broom</div>
+                            <div>• Hard Broom</div>
+                            <div>• Road Brush</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Brushes -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Brushes</h3>
+                        <p class="text-gray-600 text-sm mb-4">Complete range</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Toilet Brush</div>
+                            <div>• Sink Brush</div>
+                            <div>• Hard/Soft Brush</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Dusters -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="sheets" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Dusters</h3>
+                        <p class="text-gray-600 text-sm mb-4">Various types</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Cotton Dusters</div>
+                            <div>• Microfiber</div>
+                            <div>• Color variants</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Garbage Bags -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="trash-2" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Garbage Bags</h3>
+                        <p class="text-gray-600 text-sm mb-4">Multiple sizes</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• 36x45 inch</div>
+                            <div>• 24x32 inch</div>
+                            <div>• 20x20 inch</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Garbage Rolls -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="recycle" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Garbage Rolls</h3>
+                        <p class="text-gray-600 text-sm mb-4">20x20 inch</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Color options</div>
+                            <div>• Bulk packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Toilet Roll -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="scroll" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Toilet Roll</h3>
+                        <p class="text-gray-600 text-sm mb-4">Premium quality</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Soft tissue</div>
+                            <div>• Bulk available</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Napkins -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="square" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Napkins</h3>
+                        <p class="text-gray-600 text-sm mb-4">Paper napkins</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Various sizes</div>
+                            <div>• Bulk packing</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Sponge -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="square-stack" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Sponge</h3>
+                        <p class="text-gray-600 text-sm mb-4">Kitchen sponge</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Dual sided</div>
+                            <div>• Durable</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Scotch Brite -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="maximize-2" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Scotch Brite</h3>
+                        <p class="text-gray-600 text-sm mb-4">Scrubbing pad</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Heavy duty</div>
+                            <div>• Color options</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Detergent -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="droplets" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Detergent Powder</h3>
+                        <p class="text-gray-600 text-sm mb-4">Laundry detergent</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Bulk packing</div>
+                            <div>• Cost effective</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Urinal Cake -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="cleaning">
+                        <div class="bg-emerald-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="circle-dashed" class="w-20 h-20 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Urinal Cake & Pad</h3>
+                        <p class="text-gray-600 text-sm mb-4">Toilet freshener</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Fresh fragrance</div>
+                            <div>• Long lasting</div>
+                        </div>
+                        <button class="quote-btn w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold hover:bg-emerald-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLEANING CHEMICALS -->
+            <div id="chemicals-section" class="mb-20">
+                <h2 class="text-4xl font-black text-gray-900 mb-8 flex items-center gap-3">
+                    <i data-lucide="droplet" class="w-10 h-10 text-red-600"></i>
+                    Cleaning Chemicals
+                </h2>
+                
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- Diversy Taski -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <span class="category-badge bg-red-100 text-red-700">Premium</span>
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Diversy (Taski)</h3>
+                        <p class="text-gray-600 text-sm mb-4">Professional range</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Complete range</div>
+                            <div>• 5L cans</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Diversy Crew -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <span class="category-badge bg-red-100 text-red-700">Premium</span>
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="star" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Diversy (Crew)</h3>
+                        <p class="text-gray-600 text-sm mb-4">Complete range</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• All variants</div>
+                            <div>• Professional grade</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- SUMA Series -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <span class="category-badge bg-red-100 text-red-700">Premium</span>
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="award" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">SUMA Series</h3>
+                        <p class="text-gray-600 text-sm mb-4">Professional chemicals</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Complete range</div>
+                            <div>• Industrial grade</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Orbit Trew -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <span class="category-badge bg-orange-100 text-orange-700">Economical</span>
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="circle" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Orbit Trew</h3>
+                        <p class="text-gray-600 text-sm mb-4">Economical range</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Cost effective</div>
+                            <div>• Quality assured</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Bathroom Cleaner -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="spray-can" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Bathroom Cleaner</h3>
+                        <p class="text-gray-600 text-sm mb-4">Concentrate</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• R1, R8, R9</div>
+                            <div>• 5L cans</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Floor Cleaner -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="droplets" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Floor Cleaner</h3>
+                        <p class="text-gray-600 text-sm mb-4">R7 Concentrate</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Multi-surface</div>
+                            <div>• 5L cans</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Glass Cleaner -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="square-dashed-bottom" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Glass Cleaner</h3>
+                        <p class="text-gray-600 text-sm mb-4">R3 Formula</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Streak-free</div>
+                            <div>• 5L cans</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Toilet Bowl Cleaner -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="waves" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Toilet Bowl Cleaner</h3>
+                        <p class="text-gray-600 text-sm mb-4">R6 Formula</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Deep clean</div>
+                            <div>• Disinfectant</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Kitchen Cleaner -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="utensils" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Kitchen Cleaner</h3>
+                        <p class="text-gray-600 text-sm mb-4">D2 Concentrate</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Degreaser</div>
+                            <div>• Food safe</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Air Freshener -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="flower-2" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Air Freshener</h3>
+                        <p class="text-gray-600 text-sm mb-4">R5 Spray</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Multiple fragrances</div>
+                            <div>• Long lasting</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Phenyl -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="flask-conical" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Phenyl</h3>
+                        <p class="text-gray-600 text-sm mb-4">White & Black</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Disinfectant</div>
+                            <div>• Bulk available</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+
+                    <!-- Acid (Tezab) -->
+                    <div class="product-card bg-white rounded-2xl p-6 shadow-lg relative" data-category="chemicals">
+                        <span class="category-badge bg-yellow-100 text-yellow-700">Caution</span>
+                        <div class="bg-red-50 w-full h-48 rounded-xl mb-4 flex items-center justify-center">
+                            <i data-lucide="alert-triangle" class="w-20 h-20 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Acid (Tezab)</h3>
+                        <p class="text-gray-600 text-sm mb-4">Industrial strength</p>
+                        <div class="space-y-2 text-sm text-gray-600 mb-4">
+                            <div>• Heavy duty</div>
+                            <div>• Handle with care</div>
+                        </div>
+                        <button class="quote-btn w-full bg-red-600 text-white py-2 rounded-lg font-semibold hover:bg-red-700 transition-all hover:scale-105">
+                            Request Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OFFICE STATIONERY -->
+            <div id="office-section" class="mb-20">
+                <h2 class="text-4xl font-black text-gray-900 mb-8 flex items-center gap-3">
+                    <i data-lucide="file-text" class="w-10 h-10 text-orange-600"></i>
+                    Office Stationeries
+                </h2>
+                
+                <div class="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-3xl p-12">
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Complete Office Solutions</h3>
+                            <p class="text-gray-700 mb-6">We supply all types of office stationery items including:</p>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-orange-600 mt-1"></i>
+                                    <span>Files, Folders & Binders</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-orange-600 mt-1"></i>
+                                    <span>Pens, Pencils & Markers</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-orange-600 mt-1"></i>
+                                    <span>Staplers, Punches & Clips</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-orange-600 mt-1"></i>
+                                    <span>Notepads & Sticky Notes</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-orange-600 mt-1"></i>
+                                    <span>Calculators & Desk Accessories</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check" class="w-5 h-5 text-orange-600 mt-1"></i>
+                                    <span>Envelopes & Packaging Materials</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Hotel Printing Formats</h3>
+                            <p class="text-gray-700 mb-6">Customized printed formats for hotel operations:</p>
+                            <ul class="space-y-3 text-gray-700 text-sm">
+                                <li>• Maintenance Job Slip (1+1)</li>
+                                <li>• Money Receipt (1*8)</li>
+                                <li>• Purchase Order Book (1*4)</li>
+                                <li>• Voucher Books (1*8)</li>
+                                <li>• Store Requisition (1*4)</li>
+                                <li>• Room Service Control Sheet (1*4)</li>
+                                <li>• KOT Books (1*12, 1*16)</li>
+                                <li>• Room Reservation Form (1*6)</li>
+                                <li>• Conference Pad - 8 Paper (1*8)</li>
+                                <li>• Guest Register Card (1*6)</li>
+                                <li>• Letter Head (100 gsm)</li>
+                                <li>• Envelopes (9x4, A4 size)</li>
+                                <li>• Visiting Cards (300 gsm)</li>
+                                <li>• Daily Consumption Register</li>
+                                <li>• Arrival & Departure Register</li>
+                                <li>• And many more formats...</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button class="bg-orange-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-orange-700">
+                            Request Complete Catalog
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-black mb-6">Ready to Order?</h2>
+            <p class="text-xl mb-8 text-blue-100">Get best wholesale prices for bulk orders</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition-colors">
+                    Request Quote
+                </a>
+                <a href="tel:+919415769523" class="bg-emerald-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-emerald-700 transition-colors">
+                    Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/919415769523" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 bg-green-500 p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50">
+        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('mobile-menu-icon');
+            const closeIcon = document.getElementById('mobile-close-icon');
+            
+            menu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        // ✅ WORKING FILTER FUNCTION
+        function filterProducts(category) {
+            // Get all product cards
+            const allProducts = document.querySelectorAll('.product-card');
+            const allButtons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button state
+            allButtons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            // Set clicked button as active
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-blue-600', 'text-white');
+            
+            // Show/Hide products based on category
+            allProducts.forEach(product => {
+                if (category === 'all') {
+                    product.closest('.product-card').style.display = 'block';
+                    // Smooth fade in
+                    product.style.opacity = '0';
+                    setTimeout(() => {
+                        product.style.opacity = '1';
+                        product.style.transition = 'opacity 0.3s ease';
+                    }, 50);
+                } else {
+                    const productCategory = product.getAttribute('data-category');
+                    if (productCategory === category) {
+                        product.closest('.product-card').style.display = 'block';
+                        product.style.opacity = '0';
+                        setTimeout(() => {
+                            product.style.opacity = '1';
+                            product.style.transition = 'opacity 0.3s ease';
+                        }, 50);
+                    } else {
+                        product.closest('.product-card').style.display = 'none';
+                    }
+                }
+            });
+            
+            // Scroll to products section
+            const productsSection = document.querySelector('#amenities-section, #fnb-section, #cleaning-section, #chemicals-section, #office-section');
+            if (productsSection) {
+                productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // ✅ WORKING QUOTE REQUEST FUNCTION
+        function requestQuote(productName, category) {
+            // Get phone number for WhatsApp
+            const phoneNumber = '919415769523'; // Shree Enterprises number
+            
+            // Create message
+            const message = `Hello! I would like to get a quote for:
+            
+Product: ${productName}
+Category: ${category}
+
+Please provide pricing and availability details.
+
+Thank you!`;
+            
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Add click handlers to all quote buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            // Re-initialize icons after page load
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 100);
+            
+            // Get all quote buttons
+            const quoteButtons = document.querySelectorAll('.quote-btn');
+            
+            quoteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productCard = this.closest('.product-card');
+                    const productName = productCard.querySelector('h3').textContent;
+                    const categoryBadge = productCard.querySelector('.category-badge');
+                    const category = categoryBadge ? categoryBadge.textContent : 'General';
+                    
+                    requestQuote(productName, category);
+                });
+            });
+        });
+
+        setTimeout(() => {
+            lucide.createIcons();
+        }, 100);
+    </script>
+</body>
+</html>
